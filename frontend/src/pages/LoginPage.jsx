@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthShell from "../components/AuthShell";
+import DemoNotice from "../components/DemoNotice";
 import { apiRequest } from "../lib/apiClient";
 import { getStudentProfilePrefs, popAuthNotice, setStoredUser } from "../lib/authStorage";
 
@@ -101,6 +102,7 @@ export default function LoginPage({ role }) {
     >
       <h2>{content.heading}</h2>
 
+      <DemoNotice role={role} />
       <form className="login-form login-form--floating" onSubmit={handleSubmit} noValidate>
         <div className="field-wrap">
           <span className="field-icon" aria-hidden="true">

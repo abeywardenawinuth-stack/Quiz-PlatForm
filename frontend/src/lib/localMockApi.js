@@ -1,3 +1,5 @@
+import { addDemoData, DEMO_MODE } from "./demoData";
+
 const LOCAL_DB_KEY = "quizPlatformFrontendMockDbV1";
 const PASS_MARK_PERCENT = 50;
 
@@ -179,7 +181,7 @@ function createSeedState() {
     questionsByQuiz[quiz.id] = [];
   });
 
-  return {
+  const seedState = {
     users: [adminUser, exampleStudent],
     quizzes: seedQuizzes,
     questionsByQuiz,
@@ -187,6 +189,8 @@ function createSeedState() {
     sessions: [],
     passwordResetCodes: [],
   };
+
+  return DEMO_MODE ? addDemoData(seedState) : seedState;
 }
 
 function normalizeStoredState(parsed) {
